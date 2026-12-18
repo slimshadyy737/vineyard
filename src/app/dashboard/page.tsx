@@ -39,6 +39,8 @@ async function getDashboardData() {
   };
 }
 
+export const dynamic = "force-dynamic";
+
 export default async function DashboardPage() {
   const { vineyards, patches, sensors, alerts, readings } = await getDashboardData();
 
