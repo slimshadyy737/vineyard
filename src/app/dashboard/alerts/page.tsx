@@ -11,8 +11,11 @@ async function getAlerts(severity?: string) {
   return db.select().from(alerts).orderBy(desc(alerts.createdAt));
 }
 
-export default async function AlertsPage({ searchParams }: { searchParams?: { severity?: string } }) {
-  const alertsData = await getAlerts(searchParams?.severity);
+export const dynamic = "force-dynamic";
+
+export default async function AlertsPage({ searchParams }: { searchParams: Promise<{ severity?: string }> }) {
+  const { severity } = await searchParams;
+  const alertsData = await getAlerts(severity);
 
   const criticalCount = alertsData.filter((a) => a.severity === "critical").length;
   const warningCount = alertsData.filter((a) => a.severity === "warning").length;
@@ -62,7 +65,7 @@ export default async function AlertsPage({ searchParams }: { searchParams?: { se
             key={filter.label}
             href={`/dashboard/alerts${filter.severity ? `?severity=${filter.severity}` : ""}`}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-              (searchParams?.severity || "") === (filter.severity || "")
+              (severity || "") === (filter.severity || "")
                 ? "bg-slate-900 text-white"
                 : "bg-white text-slate-600 border border-slate-200 hover:border-slate-300"
             }`}

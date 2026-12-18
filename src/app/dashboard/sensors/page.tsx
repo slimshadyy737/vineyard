@@ -10,6 +10,8 @@ async function getSensors() {
   return { sensors: sensorData, patches: patchData };
 }
 
+export const dynamic = "force-dynamic";
+
 export default async function SensorsPage() {
   const { sensors: sensorsData, patches: patchesData } = await getSensors();
 
