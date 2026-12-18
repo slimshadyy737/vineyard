@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terroir-50: #faf5f0;
+  --color-terroir-100: #f2e8da;
+  --color-terroir-200: #e6d2b8;
+  --color-terroir-300: #d4b48a;
+  --color-terroir-400: #c4955e;
+  --color-terroir-500: #b37d42;
+  --color-terroir-600: #996738;
+  --color-terroir-700: #7d5230;
+  --color-terroir-800: #64432c;
+  --color-terroir-900: #533826;
+  --color-terroir-950: #2d1e14;
+
+  --color-vine-50: #f0fdf4;
+  --color-vine-100: #dcfce7;
+  --color-vine-200: #bbf7d0;
+  --color-vine-300: #86efac;
+  --color-vine-400: #4ade80;
+  --color-vine-500: #22c55e;
+  --color-vine-600: #16a34a;
+  --color-vine-700: #15803d;
+  --color-vine-800: #166534;
+  --color-vine-900: #14532d;
+
+  --color-soil-50: #fdf6f0;
+  --color-soil-100: #fae8d5;
+  --color-soil-200: #f5d0a9;
+  --color-soil-300: #edaf72;
+  --color-soil-400: #e3893d;
+  --color-soil-500: #d66d22;
+  --color-soil-600: #b85316;
+  --color-soil-700: #933e14;
+  --color-soil-800: #763416;
+  --color-soil-900: #612b14;
+
+  --color-critical-500: #ef4444;
+  --color-critical-600: #dc2626;
+  --color-critical-700: #b91c1c;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+}
+
+body {
+  background: var(--color-slate-50);
+  color: var(--color-slate-900);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-300);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-400);
+}
+
+/* Animated gradient border */
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+  background-size: 200% 200%;
+}
